@@ -1,0 +1,14 @@
+{% extends "admin/change_form.html" %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            var fileInputs = document.getElementById('id_villas-0-photo');
+            //querySelectorAll('input[type="file"]');
+            fileInputs.forEach(function(input) {
+                input.setAttribute('multiple', 'multiple');
+            });
+        });
+    </script>
+{% endblock %}

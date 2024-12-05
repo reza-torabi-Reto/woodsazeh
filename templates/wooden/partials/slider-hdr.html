@@ -1,0 +1,12 @@
+{% for slide in slider %}
+            <div class="carousel-item position-relative {% if forloop.first %} active{% endif %}">
+                <div class="position-absolute bg"></div>
+                <img src="{{ slide.photo.url }}" class="d-block w-100" alt="photo-slider">
+
+                {% if forloop.first %}
+                    <div class="title_home wow fadeInDown">
+                        <h1>وودسازه ، مرجع تخصصی طراحی و اجرای انواع سازه های چوبی</h1>
+                    </div>
+                {% endif %}
+            </div>
+{% endfor %}

@@ -1,0 +1,495 @@
+{% load static %}
+{% load base_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{{mySite.title}}</title>
+    <meta name="description" content="{{mySite.description}}">
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="{{ mySite.keywords }}">
+
+
+    <!-- CDN style -->
+    <link rel="icon" href="{{mySite.five_icon.url}}" type="image/gif" sizes="16x16">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>
+    <!-- custom style -->
+    <link rel="stylesheet" href="{% static 'wooden/style/stylemin.css' %}">
+    <link rel="stylesheet" href="{% static 'wooden/style/animate.css' %}">
+    <style type="text/css">
+        .hide_scroll {
+            overflow: hidden
+        }
+    </style>
+
+</head>
+
+<body oncontextmenu="return true">
+<header class="position-relative w-100 hdr_home">
+    <nav>
+        <div class="container">
+            <div class="row wow fadeInUp">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mt-3 mb-3 box_nav_top">
+                        <strong class="d-none d-sm-block nav_number dir_left">+982146010326</strong>
+                        <address class="d-none d-sm-block"><a href="mailto:info@woodsazeh.com" class="a_address"><strong class="pb-1 nav_email">info@woodsazeh.com</strong></a></address>
+                        <a href="{% url 'wooden:home' %}" class="text-center logo_hdr logo_mobile">
+                            <img src="{{mySite.logo_hdr.url}}" width="150px" alt="{{mySite.title}}">
+                        </a>
+                        <ul class="d-flex social_nav">
+                            <li><a href="https://www.instagram.com/woodsazeh.official/" data-toggle="tooltip"
+                                   data-placement="top" title="اینستاگرام" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a></li>
+                            <li class="ml-2"><a href="https://www.youtube.com/channel/UCN5AWxl2AOwo1ybobOGIMsQ/featured"
+                                                data-toggle="tooltip" data-placement="top" title="یوتیوب">
+                                <i class="fab fa-youtube"></i>
+                            </a></li>
+                            <li class="ml-2"><a href="https://rubika.ir/Woodsazehofficial" data-toggle="tooltip"
+                                                data-placement="top" title="روبیکا">
+                                <span class="icon_rubika"></span>
+                            </a></li>
+                            <li class=""><a href="https://www.aparat.com/WoodSazeh" target="_blank"
+                                            data-toggle="tooltip" data-placement="top" title="آپارات">
+                                <span class="icon_aparat"></span>
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row wow fadeInUp">
+                <div class="col-12">
+                    <div class="box_nav_bt">
+                        <button id="btn-menu" class="d-block d-md-none btn_menu"><i class="fa fa-bars"></i></button>
+                        <a href="{% url 'wooden:home' %}" class="text-center logo_hdr logo_desktop">
+                            <img src="{{mySite.logo_hdr.url}}" width="150px" alt="{{mySite.titel}}">
+                        </a>
+                        <div class="w-100 d-flex justify-content-between box_menu">
+                            {% category_right %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- slider-header -->
+    <div id="sliderhome" class="carousel slide carousel-fade position-absolute slider_home"
+         data-ride="carousel">
+        <div class="carousel-inner">
+            {% slider_hdr %}
+        </div>
+        <a class="carousel-control-prev" onclick="btn" style="z-index: 9999" href="#sliderhome" role="button"
+           data-slide="prev">
+            <i class='fas fa-chevron-left'></i>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" style="z-index: 9999" href="#sliderhome" role="button" data-slide="next">
+            <i class='fas fa-chevron-right'></i>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+    <a href="{% url 'wooden:contact' %}" class="btn_moshaver wow fadeInDown"><i class="fa fa-headphones-alt ml-2"></i>ارتباط
+        با ما</a>
+</header>
+<!-- اسلایدر ویلاهای چوبی -->
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center ttl_villa ttl_color wow fadeInDown">انواع ویلای چوبی</h2>
+        </div>
+        <div class="col-12">
+            <div id="slider_villa_home" class="owl-carousel owl-theme box_slider_villa dir_left">
+                <!-- بارگزاری اطلاعات مربوط به بخش home-view -->
+                {% for v in allvilla %}
+                <div class="item position-relative box_item wow flipInY">
+                    <div class="position-absolute bg"></div>
+                    <img class="img_item" src="{{ v.thumbnail.url }}" alt="{{ v.code }}">
+                    <p class="position-absolute p_item">
+                        <span class="ml-2">کد ویلا:</span>
+                        <span class="font-weight-bold">{{v.code}}</span>
+                        <br>
+                        <span class="ml-2">متراژ:</span>
+                        <span class="font-weight-bold">{{v.area}}</span>
+                    </p>
+                    <a class="position-absolute link_item" href="{% url 'wooden:singlevilla' v.slug %}">نمایش
+                        طرح‌ها</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- محصوللات چوبی -->
+<div class="container-fluid mb-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center ttl_villa ttl_color wow fadeInDown">محصولات چوبی</h2>
+        </div>
+        <div class="col-12">
+            <div class="d-flex justify-content-center flex-wrap my-3 box_kala">
+                {% for p in allproduct %}
+                <a href="{% url 'wooden:singleproduct' p.slug %} " class="position-relative mx-2 my-2 wow flipInY">
+                    <div class="position-absolute bg"></div>
+                    <img src="{{ p.thumbnail.url }}" alt="{{ p.code }}">
+                    <span class="position-absolute">کد محصول<br>{{ p.code }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- چرا وودسازه -->
+<div class="container-fluid px-0">
+    <div class="row mx-0">
+        <div class="col-lg-4 d-none d-lg-block px-0">
+            <div class="d-flex justify-content-center align-items-center box_right_chera">
+                <p>چرا وودسازه؟</p>
+            </div>
+        </div>
+        <div class="col-lg-8 px-0">
+            <div class="d-flex flex-column justify-content-center align-items-center box_left_chera dir_left">
+                <div class="d-flex pl-4 top wow fadeInUp">
+                    <div class="d-flex flex-column justify-content-center align-items-end pr-2 txt">
+                        <h3 class="text-bold mb-2 text_shadow">چرا وودسازه؟</h3>
+                        <p>
+                            <i class="fas fa-circle"></i>مهندسی عالی
+                            <i class="fas fa-circle"></i>مدرن و به‌روز
+                            <i class="fas fa-circle"></i>مواد درجه یک
+                            <i class="fas fa-circle"></i>ارائه نقشه‌های مهندسی
+                            <i class="fas fa-circle"></i>مشاوره تخصصی
+                            <i class="fas fa-circle"></i>ساخت ویلا بصورت کلید تحویل
+                            <i class="fas fa-circle"></i>توانایی انجام بخش محوطه‌سازی و استخر
+                        </p>
+                    </div>
+                    <div class="pic one">
+                    </div>
+                </div>
+                <div class="d-flex pr-4 bottom wow fadeInUp">
+                    <div class="mr-2 pic two">
+                    </div>
+                    <div class="d-flex flex-column justify-content-center align-items-end pr-2 txt">
+                        <h3 class="text-bold mb-2 text_shadow">رویاپردازی حق شماست ، تحقق آن حرفه ما</h3>
+                        <p>
+                            وود سازه با در اختیار داشتن خط تولید پیشرفته و ماشین آلات و تجهیزات پیشرفته و کادری مجرب از
+                            کارشناسان
+                            واحد طراحی و مهندسی و کنترل کیفیت برای بهبود هر چه بیشتر کیفیت محصولات قدم برداشته و موجب
+                            ایجاد شرکتی
+                            توانمند در صنعت تولید سازه های چوبی گردیده است
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- تیزر -->
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-center align-items-center my-4 wow fadeInUp">
+                <div class="position-relative video-player" id="videoPlayer">
+                    <video class="w-100 video" id="Video"
+                           poster="{% static 'wooden/images/clip.jpg' %}"
+                           src="{{mySite.clip.url}}">
+                    </video>
+                    <div class="d-flex flex-column position-absolute w-100 player-controls">
+                        <div id="videoProgress" class="position-relative d-flex w-100 video-progress">
+                            <div id="videoProgressFilled" class="video-progress-filled"></div>
+                        </div>
+                        <div class="d-flex align-items-center inner-video-controls">
+                            <button class="d-flex align-items-center justify-content-center play-button" id="playButton" title="play"><i class='fas fa-play'></i>
+                            </button>
+                            <button id="videoMute" class="d-flex align-items-center justify-content-center position-relative mute control-button">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <input type="range" id="Volume" class="mx-0 my-0 volume" min="0" max="1" step="0.01" value="1">
+                            <button id="fullScreen" class="fullscreen control-button d-none">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <div class="d-flex align-items-center justify-content-center ml-auto time">
+                                <span id="Current" class="current">0:00</span>/
+                                <span id="Duration" class="duration">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- روند کار -->
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center ttl_villa ttl_color wow fadeInDown">روند کار</h2>
+        </div>
+    </div>
+</div>
+<div class="position-relative bg_ravande_kar">
+    <div class="container">
+        <div class="row">
+            <div class="col w-md-100 px-0">
+                <div class="position-relative d-flex flex-column item_ravande_kar">
+                    <div class="top_ravande_kar one wow flipInY">
+                        <div class="position-absolute arrow_ravande_kar"><i class="fa fa-arrow-left fa-rotate-90"></i>
+                        </div>
+                    </div>
+                    <div class="text-center txt_ravande_kar wow flipInY">
+                        <div class="position-absolute step_ravande_kar">1</div>
+                        <h3>تماس با مشاور</h3>
+                        <p>
+                            اولین مرحله در اجرای هر فعالیتی، کسب اطلاعات دقیق و به
+                            روز در مورد
+                            آن می باشد. تیم مشاوره وودسازه با ارائه اطلاعات به روز و دقیق به متقاضیان ساخت انواع سازه
+                            های چوبی،
+                            در انتخاب نوع و روش اجرای انواع سازه کمک خواهند نمود.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col w-md-100 px-0">
+                <div class="position-relative d-flex flex-column item_ravande_kar">
+                    <div class="top_ravande_kar two wow flipInY">
+                        <div class="position-absolute arrow_ravande_kar"><i class="fa fa-arrow-left fa-rotate-90"></i>
+                        </div>
+                    </div>
+                    <div class="text-center txt_ravande_kar wow flipInY">
+                        <div class="position-absolute step_ravande_kar">2</div>
+                        <h3>طراحی</h3>
+                        <p>
+                            طراحی میتواند به صورت اختصاصی توسط تیم طراحی شرکت وودسازه متناسب با موقعیت پروژه و سلیقه
+                            کارفرما و یا
+                            انتخاب طرح از طرح های آماده شرکت و یا ارائه طرح از طرف کارفرما باشد. در هر صورت این طراحی به
+                            صورت رایگان
+                            انجام خواهد شد ضمنا شرکت وودسازه اولین شرکتی میباشد که سازه چوبی را با ارائه کامل نقشه های
+                            مهندسی به
+                            کارفرما تحویل میدهد.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col w-md-100 px-0">
+                <div class="position-relative d-flex flex-column item_ravande_kar">
+                    <div class="top_ravande_kar three wow flipInY">
+                        <div class="position-absolute arrow_ravande_kar"><i class="fa fa-arrow-left fa-rotate-90"></i>
+                        </div>
+                    </div>
+                    <div class="text-center txt_ravande_kar wow flipInY">
+                        <div class="position-absolute step_ravande_kar">3</div>
+                        <h3>تولید و آماده‌سازی</h3>
+                        <p>
+                            مرحله سوم تولید و آماده سازی پروژه براساس طرح و قرارداد منعقد شده می باشد.
+                            متقاضیان باید توجه داشته باشند که محصولات تولید وودسازه، بصورت سنتی تولید نمی شوند و کلیه
+                            محصولات با
+                            تجهیزات حرفه ای صنعت چوب در کارخانه تولید می شوند.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col w-md-100 px-0">
+                <div class="position-relative d-flex flex-column item_ravande_kar">
+                    <div class="top_ravande_kar four wow flipInY">
+                        <div class="position-absolute arrow_ravande_kar"><i class="fa fa-arrow-left fa-rotate-90"></i>
+                        </div>
+                    </div>
+                    <div class="text-center txt_ravande_kar wow flipInY">
+                        <div class="position-absolute step_ravande_kar">4</div>
+                        <h3>اجرای فونداسیون</h3>
+                        <p>
+                            مرحله چهارم ارائه نقشه فونداسیون توسط شرکت براساس طرح سازه و اجرای آن توسط کارفرما یا شرکت
+                            می باشد که
+                            تقریبا مرحله سوم و چهارم همزمان با یکدیگر شروع و به پایان می رسند.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col w-md-100 px-0">
+                <div class="position-relative d-flex flex-column item_ravande_kar">
+                    <div class="top_ravande_kar five wow flipInY">
+                    </div>
+                    <div class="text-center txt_ravande_kar wow flipInY">
+                        <div class="position-absolute step_ravande_kar">5</div>
+                        <h3>مونتاژ پروژه</h3>
+                        <p>
+                            مرحله پنجم شروع ساخت خانه چوبی در محل پروژه و تحویل آن به صورت کلید تحویل به کارفرما میباشد.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- مزیت ها -->
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center ttl_villa ttl_color wow fadeInDown">مزیت‌ها</h2>
+        </div>
+    </div>
+</div>
+<div class="maziat_bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="owl-carousel owl-theme dir_left maziat_slider">
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/1.png' %}" class="position-absolute wow flipInY"
+                             alt="سبک سازی و مقاومت بالا در مقابل زلزله">
+                        <h3 class="wow fadeInUp">سبک سازی و مقاومت بالا در مقابل زلزله</h3>
+                        <p class="wow fadeInUp">
+                            چوب بدلیل داشتن ضریب میرایی بالا مناسب ترین نوع مصالح برای طراحی سازه های مقاوم در برابر
+                            زلزله میباشد همچنین کاهش بار مرده ساختمان تا هفت برابر نسبت به سازه های فولادی و بتنی بر این
+                            مقاومت می افزاید. به جرات می توان سازه های چوبی را یکی از بهترین سیستم های مقاوم در برابر
+                            زلزله دانست.
+                        </p>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/2.png' %}" class="position-absolute wow flipInY"
+                             alt="سرعت در ساخت و بازگشت سریع سرمایه و قابلیت جابجایی">
+                        <h3 class="wow fadeInUp">سرعت در ساخت و بازگشت سریع سرمایه و قابلیت جابجایی</h3>
+                        <p class="wow fadeInUp">
+                            سرعت ساخت سازه های چوبی نسبت به سازه های بتنی و فلزی و ... چند برابر است بطوریکه یک سازه 100
+                            متری در کمتر از 90 روز قابل ساخت میباشد و در آب و هوای بارانی و برفی هم کار ادامه دارد
+                            همچنین به دليل خاص بودن ويلا چوبی دارای ارزش افزوده 2 تا 2/5 برابری نسبت به ويلا بتني مشابه
+                            دارد.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/9.png' %}" class="position-absolute wow flipInY"
+                             alt="عایق بندی و کاهش چشمگیر مصرف انرژی">
+                        <h3 class="wow fadeInUp">عایق بندی و کاهش چشمگیر مصرف انرژی</h3>
+                        <p class="wow fadeInUp">
+                            علاوه بر عایق‌کاری‌های مختلفی که هنگام فرآوری چوب و در مرحله نصبِ اجزای ساختمان صورت
+                            می‌گیرد، باید به ویژگی عایق بودن چوب نیز اشاره کرد. این ویژگی باعث شده است که سازه‌هایی که
+                            از جنس چوب ساخته شده‌اند، درصد اتلاف انرژی بسیار پایینی داشته باشند و گرما یا سرمای داخلی
+                            آن‌ها به ندرت با محیطِ بیرونی تبادل داشته باشد. به طور تقریبی می‌توان گفت که یک سازه چوبی در
+                            مقایسه با ساختمان‌های ساخته شده از مصالح دیگر تا 5 برابر مصرف انرژی کمتری دارد.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/4.png' %}" class="position-absolute wow flipInY"
+                             alt="عمر طولانی سازه">
+                        <h3 class="wow fadeInDown">عمر طولانی سازه</h3>
+                        <p class="wow fadeInDown">
+                            به دلیل طبیعی بودن ساختار چوب وهمچنین بدلیل اینکه بر خلاف دیگر مصالح ساختمانی ، اکسیداسیون
+                            روی چوب اثر ندارد این امر باعث میشود چوب در برابر عوامل بیرونی و محیطی تغییر شکل نداده و
+                            مقاومت خوبی از خود نشان دهد.
+                            عمر مفید یک سازه چوبی در صورت استفاده از متریال درجه یک و همچنین ساخت اصولی سازه و در صورت
+                            استفاده صحیح، بعضاً تا 300 سال خواهد بود.
+                        </p>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/7.png' %}" class="position-absolute wow flipInY"
+                             alt="کاهش پرت مصالح ساختمانی">
+                        <h3 class="wow fadeInDown">کاهش آلودگی محیط زیست</h3>
+                        <p class="wow fadeInDown">آیا می دانید سازه های چوبی دی اکسید کربن را جذب میکنند ؟
+                            برای هر مترمکعب از چوب که در ساخت و سازها استفاده می شود 0.8 تن از انتشار کربن ذخیره می شود
+                            بنابراین اگر خانه ای از 20 متر مکعب چوب استفاده کند 16 تن کربن صرفه جویی می شود. 16 تن کربن
+                            همان مقدار کربنی است که با رانندگی 90 هزار کیلومتر تولید می شود.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/3.png' %}" class="position-absolute wow flipInY"
+                             alt="صنعتی سازی و افزایش کنترل کیفیت در کارخانه">
+                        <h3 class="wow fadeInDown">مقاومت در مقابل حریق</h3>
+                        <p class="wow fadeInDown">
+                            مورد دیگری که در مورد ایمنی این بناها باید به آن اشاره کرد و بسیار هم مهم است، ایمن بودن
+                            آن‌ها در مقابل آتش‌سوزی است. با توجه به عایق‌کاری چوب‌های مصرفی در ساخت خانه چوبی و همچنین
+                            قرار دادن عایق در بین لایه‌های دیوارهای این ساختمان‌، آتش نمی‌تواند آسیبی به چوب برساند.
+                            بدین شکل یکی از نگرانی‌های اصلی افراد در مورد مقاومت این سازه‌ها، رفع می‌شود.
+                            در ضمن باید توجه داشت که چوب برخلاف تصور عامه، در صورت عایق‌کاری نشدن نیز باز هم نسبت به فلز
+                            و دیگر مصالح، مقاومت بیشتری در برابر آتش دارد. در حین آتش‌سوزی لایه رویی چوب سوخته و تبدیل
+                            به ذغال می‌شود این لایه ذغالی اجازه انتقال آتش به لایه‌های زیرین را نداده و در صورت اقدامِ
+                            به موقع، تیرهای اصلی ساختمان نخواهند سوخت و احتمال تخریب بنا نسبت به ساختمان‌هایی با دیگر
+                            مصالح، کمتر است.
+                        </p>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/6.png' %}" class="position-absolute wow flipInY"
+                             alt="کاهش آلودگی محیط زیست">
+                        <h3 class="wow fadeInDown">صنعتی سازی و کاهش پرت مصالح ساختمانی</h3>
+                        <p class="wow fadeInDown">
+                            در نیم‌ قرن اخیر صنعت چوب‌بری، عمل‌آوری چوب و سیستم‌های ساختمانی چوبی در کشورهای صنعتی جهان
+                            مانند کانادا، ایالات متحده امریکا، استرالیا، ژاپن و کشورهای اروپای شمالی از جمله کشورهای
+                            اسکاندیناوی پیشرفت فراوانی کرده است به گونه‌ای که امروزه بیش از ۹۰ درصد ساختمان های مسکونی
+                            با ارتفاع شش طبقه به پایین این کشورها دارای سازه چوبی می‌باشند
+                            متقاضیان باید توجه داشته باشند که محصولات تولید وود سازه ، بصورت سنتی تولید نمی شود و کلیه
+                            محصولات با تجهیزات حرفه ای صنعت چوب در کارخانه تولید می شود به همین علت دارای کمترین مقدار
+                            پرت مصالح میباشند.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/4.png' %}" class="position-absolute wow flipInY"
+                             alt="استفاده نیروی کار حرفه ای">
+                        <h3 class="wow fadeInDown">قابلیت جابجایی</h3>
+                        <p class="wow fadeInDown">خانه های ساخت وود سازه از قابلیت مونتاژو دمونتاژ( جابجایی ) بهره مند
+                            هستند بطوریکه تا 90 درصد از ساختمان بطور کامل قابل انتقال میباشد.</p>
+                    </div>
+                    <div class="position-relative item maziat_item">
+                        <img src="{% static 'wooden/images/7.png' %}" class="position-absolute wow flipInY"
+                             alt="زیبایی و سازگاری با شرایط مختلف آب و هوا">
+                        <h3 class="wow fadeInDown">کاهش اثرات منفی الکترومغناطیس و مفید برای آلرژی</h3>
+                        <p class="wow fadeInDown">
+                            شارژ الکترواستاتیک: این مسئله برای برخی افراد بسیار زیاد است زیرا اعتقاد بر این است که
+                            بارهای الکترواستاتیک تا حدی ناسالم هستند بدلیل اینکه الکترواستاتیکِ چوب صفر است، می‌توان گفت
+                            در یک خانه چوبی این بارها وجود ندارد و افرادی که دچار آلرژی هستند کمتر دچار معضلات این عارضه
+                            خواهند شد. در ضمن باید ذکر کرد که اگر پوشش‌های داخلیِ یک بنا از چوب باشد، رطوبت آن محیط
+                            تنظیم شده و از بروز حساسیت در افراد جلوگیری می‌کند.
+                            قابل ذکر است که هوای ورودی به یک ساختمان چوبی به دلیل گذشتن از بین الیافِ چوب تصفیه شده، گرد
+                            و غبار خود را از دست داده، مرطوب شده و متعادل می‌شود.
+                        </p>
+                        <button class="btn_toggle"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- فوتر -->
+{% footer_tag %}
+<!-- scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="{% static 'wooden/js/myjs.js' %}"></script>
+<script src="{% static 'wooden/js/wow.min.js' %}"></script>
+
+<script>
+
+    $(document).ready(function () {
+        function btn() {
+            console('okkk')
+        }
+
+        $('body').bind('cut copy paste', function (e) {
+            e.preventDefault();
+        });
+        wow = new WOW(
+            {
+                animateClass: 'animated',
+                offset: 100,
+                callback: function (box) {
+                    console.log("WOW: animating <" + box.tagName.toLowerCase() + ">")
+                }
+            }
+        );
+        wow.init();
+    });
+</script>
+</body>
+
+</html>

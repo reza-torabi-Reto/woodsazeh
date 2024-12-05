@@ -1,0 +1,104 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+        <h1 class="mb-3 cate_villa_shadow">{% block single-title %}{% endblock %}</h1>
+        <ul class="d-flex justify-content-center align-items-end">
+            <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a>
+            </li>
+            <li><i class="fas fa-circle mr-1 cate_villa_shadow"></i>{% block single-category %}{% endblock %}
+            </li>
+        </ul>
+    </div>
+    </header>
+    <div class="container cate_main">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-center flex-wrap w-100 mt-4 mb-0 cate_villa_info">
+                    {% block single-info %}
+                    {% endblock %}
+                </div>
+            </div>
+            <div class="col-12">
+                <div id="sliderhome" class="carousel slide carousel-fade slider_single_villa" data-interval="false" >
+                    <div class="carousel-inner">
+                        {% block single-image %}{% endblock %}
+                    </div>
+                    <div class="box_arrow d-flex justify-content-center w-100">
+                        <a class="carousel-control-next control_next" href="#sliderhome" role="button"
+                           data-slide="prev">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                        <a class="carousel-control-prev control_prev" href="#sliderhome" role="button"
+                           data-slide="next">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </div>
+                    <ol class="carousel-indicators">
+                        {% block single-images %}{% endblock %}
+                    </ol>
+                </div>
+            </div>
+            {% block desc %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block boxmodal %}
+<div id="fullscreenImage" class="fullscreen-image d-none">
+    <img src="" alt="Fullscreen Image">
+    <span class="close-button">&times;</span>
+  </div>
+{% endblock %}
+
+{% block csscustom %}
+    <style>
+        .carousel-item img{
+            cursor: pointer;
+        }
+        .fullscreen-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 20px;
+            z-index: 999;
+        }
+        .fullscreen-image img{
+            width: auto;
+            height: auto;
+            margin: auto;
+            max-width: 90%;;
+            max-height: 100%;
+        }
+        .fullscreen-image span{
+	        position: absolute;
+	        right: 10px;
+	        top: 10px;
+	        font-size: 40px;
+	        color: antiquewhite;
+            cursor: pointer;
+        }
+    </style>
+{% endblock %}
+{% block jscustom %}
+<script>
+    $(document).ready(function() {
+      $('.carousel-item img').click(function() {
+        var imgSrc = $(this).attr('src');
+        $('#fullscreenImage img').attr('src', imgSrc);
+        $('#fullscreenImage').removeClass('d-none');
+      });
+
+      $('.close-button').click(function() {
+        $('#fullscreenImage').addClass('d-none');
+      });
+    });
+  </script>
+{% endblock %}

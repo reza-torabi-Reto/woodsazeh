@@ -1,0 +1,18 @@
+#{% extends 'wooden/list.html' %}
+{% load static %}
+
+
+
+{% block show-all %}
+<a href="{% url 'wooden:allproduct' cate.slug %}" class="show_all_plans">نمایش همه طرح ها</a>
+{% endblock %}
+
+{% block item_one %}
+<span class="ml-2">کد محصول:</span>
+{{i.code}}
+{% endblock %}
+
+
+{% block item_url %}
+{% url 'wooden:singleproduct' i.slug %}
+{% endblock %}

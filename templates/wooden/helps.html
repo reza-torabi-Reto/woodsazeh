@@ -1,0 +1,104 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load base_tags %}
+
+{% block meta-tags %}
+    <title>{% title_site %}|پرسش های متداول</title>
+
+    <meta property="og:title" content="{{ cate.title }}">
+    <meta property="og:url" content="https://www.woodsazeh.com/helps/">
+{% endblock %}
+
+{% block titlehdr %}|پرسش های متداول{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+      <h1 class="mb-3 cate_villa_shadow">پرسش های متداول</h1>
+      <ul class="d-flex justify-content-center">
+        <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container cate_main py-5 tarh ">
+    <div class="box-help d-flex justify-content-center flex-wrap w-100">
+        {% for p in list  %}
+            <a href="#" class="box-help d-flex flex-column justify-content-center align-items-center
+             mx-2 my-2  link_help"> {#{% url 'wooden:help' p.slug %}#}
+                <img src="{{ p.thumbnail.url }}" alt="{{ p.title }}" text="{{ p.body|striptags }}" style="width: 200px; height: auto">
+            </a>
+        {% endfor %}
+    </div>
+  </div>
+{% endblock %}
+
+<!-- show help modal -->
+{% block boxmodal %}
+<div id="fullscreenHelp" class="fullscreen-help d-none">
+    <div class="box-modal">
+        <h3></h3>
+        <p></p>
+    </div>
+    <span class="close-button">&times;</span>
+  </div>
+{% endblock %}
+{% block csscustom %}
+    <style>
+        .fullscreen-help {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 20px;
+            z-index: 999;
+        }
+        .box-modal {
+	        width: 90%;
+	        height: 100%;
+	        margin: auto;
+	        background-color: aliceblue;
+            padding: 30px 40px;
+	        border-radius: 5px;
+        }
+        .box-modal h3{
+            text-align: right;
+            font-weight: bold;
+            color: var(--blueprimary);
+        }
+        .box-modal p{
+            text-align: justify;
+	        padding: 20px 0px;
+            line-height: 1.6;
+        }
+        .fullscreen-help span{
+	        position: absolute;
+	        right: 10px;
+	        top: 10px;
+	        font-size: 40px;
+	        color: antiquewhite;
+            cursor: pointer;
+        }
+    </style>
+{% endblock %}
+{% block jscustom %}
+<script>
+    $(document).ready(function() {
+      $('.box-help img').click(function() {
+        var ttl = $(this).attr('alt');
+        var txt = $(this).attr('text');
+        $('#fullscreenHelp h3').text(ttl);
+        $('#fullscreenHelp p').text(txt);
+        $('#fullscreenHelp').removeClass('d-none');
+      });
+
+      $('.close-button').click(function() {
+        $('#fullscreenHelp').addClass('d-none');
+      });
+    });
+  </script>
+{% endblock %}
+

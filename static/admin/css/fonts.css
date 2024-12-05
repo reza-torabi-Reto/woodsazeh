@@ -1,0 +1,21 @@
+/*@font-face {*/
+/*  font-family: tanha;*/
+/*  src: url("../../wooden/fonts/Tanha-FD.eot");*/
+/*  src: url("../../wooden/fonts/Tanha-FD.eot?#iefix") format("embedded-opentype"),*/
+/*    url("../../wooden/fonts/Tanha-FD.woff") format("woff"),*/
+/*    url("../../wooden/fonts/Tanha-FD.ttf") format("truetype");*/
+/*  font-weight: normal;*/
+/*}*/
+@font-face{
+  font-family:tanha;
+  src:url(../../wooden/fonts/yekan.eot);
+  src:url(../../wooden/fonts/yekan.eot?#iefix) format("embedded-opentype"),
+  url(../../wooden/fonts/yekan.woff) format("woff"),
+  url(../../wooden/fonts/yekan.ttf) format("truetype");
+  font-weight:400
+}
+@font-face{
+  font-family:nasq;
+  src:url(../../wooden/fonts/nasq.ttf) format("truetype");
+  font-weight:900
+}

@@ -1,0 +1,91 @@
+{% extends 'wooden/single.html' %}
+{% load static %}
+{% load base_tags  %}
+
+{% block meta-tags %}
+    <title>{% title_site %}|{{villa.title}}</title>
+    <meta name="keywords" content="{{ villa.keywords }}">
+
+    <meta property="og:title" content="{{villa.title}}">
+    <meta name="og:image" content="http://www.woodsazeh.com/{{ villa.thumbnail.url }}">
+    <meta property="og:image:alt" content="{{villa.title}}">
+    <meta property="og:url" content="https://www.woodsazeh.com/villa/{{villa.slug}}">
+    <meta name="twitter:card" value="summary">
+    <meta name="twitter:title" content="{{ villa.title }}">
+    <meta name="twitter:image" content="http://www.woodsazeh.com/{{ villa.thumbnail.url }}">
+    {% if villa.description %}
+        <meta name="description" content="{{ villa.description }}">
+        <meta property="og:description" content="{{ villa.description }}">
+        <meta name="twitter:description" content="{{ villa.description }}">
+    {% else %}
+        <meta name="description" content="{{ villa.body|striptags|truncatewords:70 }}">
+        <meta property="og:description" content="{{ villa.body|striptags|truncatewords:70 }}">
+        <meta name="twitter:description" content="{{ villa.body|striptags|truncatewords:70 }}">
+    {% endif %}
+{% endblock %}
+
+{% block titlehdr %}|{{villa.title}}{% endblock %}
+
+{% block single-title %} {{ villa.title }} {% endblock %}
+
+{% block desc %}
+    <div class="col-12">
+        <div class="box_description" style="background-color: transparent; border:none; text-align: center;padding: 0; margin-bottom: 50px;">
+            <a href="https://wa.me/message/YAPHKDBCCB4KN1" target="_blank">
+                <img style="max-width: 1000px!important; margin: auto!important;" src="{% static 'wooden/images/contact.jpg' %}" alt="">
+            </a>
+        </div>
+    </div>
+{% endblock %}
+
+{% block single-category %}
+<a href="{% url 'wooden:villas' villa.category.slug %}" class="position-relative cate_villa_shadow">{{ villa.category }} </a>
+{% endblock %}
+
+{% block single-info %}
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+<i class="fa fa-barcode"></i>
+<p class="text-center font-weight-bold">کد کالا</p>
+<span class="font-weight-bold">{{ villa.code }}</span>
+</div>
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fas fa-expand"></i>
+  <p class="text-center font-weight-bold">متراژ</p>
+  <span class="font-weight-bold">{{ villa.area }}</span>  
+</div>
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fa fa-bed"></i>
+  <p class="text-center font-weight-bold">تعداد اتاق خواب‌ها</p>
+  <span class="font-weight-bold">{{ villa.bed }}</span>
+</div>
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fa fa-bath"></i>
+  <p class="text-center font-weight-bold">تعداد سرویس‌ها</p>
+  <span class="font-weight-bold">{{ villa.service }}</span>
+</div>
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fas fa-hourglass-half"></i>
+  <p class="text-center font-weight-bold">مدت اجرای پروژه</p>
+  <span class="font-weight-bold">{{ villa.duration }}</span>
+</div>
+{% endblock %}
+
+
+
+<!-- loop items -->
+{% block single-image %}
+{% for p in villa.villas.all %}
+<div class="carousel-item {% if forloop.first %} active{% endif %} ">
+  <img class="d-block mx-auto" src="{{ p.photo.url }}" alt="{{ villa.title }}">
+</div>
+{% endfor %}
+{% endblock %}
+
+{% block single-images%}
+{% for p in villa.villas.all %}
+<li data-target="#sliderhome" data-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %} active{% endif %}">
+  <img src="{{ p.photo.url }}">
+</li>
+{% endfor %}
+
+{% endblock %}

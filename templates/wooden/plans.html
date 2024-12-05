@@ -1,0 +1,92 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load base_tags  %}
+
+<!-- meta head -->
+{% block meta-tags %}
+    <title>{% title_site %}|طرح ها</title>
+    <meta property="og:url" content="https://www.woodsazeh.com/plans/">
+{% endblock %}
+<!-- end meta head -->
+
+{% block titlehdr %}|طرح ها{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+      <h1 class="mb-3 cate_villa_shadow">طرح ها</h1>
+      <ul class="d-flex justify-content-center">
+        <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container cate_main pt-5 tarh ">
+    <div class="row d-flex flex-wrap justify-content-center filter-button-group">
+        <span data-filter="*" class="btn_tarh m-4 active_tarh">همه طرح ها</span>
+        <span data-filter=".port" class="btn_tarh m-4"> نمونه کارها</span>
+    </div>
+    <div class="row d-flex flex-wrap justify-content-center px-4 filter-button-group">
+      {% for cat in category %}
+            <span data-filter=".{{ cat.id }}-{{ cat.typeCategory }}" class="btn_tarh m-4"> {{ cat.title }}</span>
+        {% endfor %}
+    </div>
+    <div class="row grid">
+    {% for item in villas %}
+      <div class="grid-item col-12 col-xl-3 col-lg-4 col-md-6 mb-4  {{ item.category.id }}-{{ item.category.typeCategory }}">
+        <div class="item position-relative box_item wow flipInY">
+          <div class="position-absolute bg"></div>
+          <img class="img_item" src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+          <p class="position-absolute p_item">
+            کد ویلا:
+            <b>{{ item.code }}</b>
+          </p>
+          <a class="position-absolute link_item" href="{% url 'wooden:singlevilla' item.slug %}">نمایش طرح‌ها</a>
+        </div>
+      </div>
+    {% endfor %}
+    {% for item in product %}
+      <div class="grid-item col-12 col-xl-3 col-lg-4 col-md-6 mb-4  {{ item.category.id }}-{{ item.category.typeCategory }}">
+        <div class="item position-relative box_item wow flipInY">
+          <div class="position-absolute bg"></div>
+          <img class="img_item" src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+          <p class="position-absolute p_item">
+            کد محصول:
+            <b>{{ item.code }}</b>
+          </p>
+          <a class="position-absolute link_item" href="{% url 'wooden:singleproduct' item.slug %}">نمایش طرح‌ها</a>
+        </div>
+      </div>
+    {% endfor %}
+    {% for item in portfolio %}
+        <div class="grid-item col-12 col-xl-3 col-lg-4 col-md-6 mb-4 port">
+        <div class="item position-relative box_item wow flipInY">
+          <div class="position-absolute bg"></div>
+          <img class="img_item" src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+          <p class="position-absolute p_item">
+            شهر:<b>{{ item.city }}</b>
+          </p>
+          <a class="position-absolute link_item" href="{% url 'wooden:portfolio' item.slug %}">نمایش طرح‌ها</a>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+
+{% endblock %}
+
+
+{% block csscustom %}{% endblock %}
+{% block jscustom %}
+  <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+  <script>
+
+    var $grid = $('.grid').isotope({
+      layoutMode: 'fitRows',
+    });
+    $('.filter-button-group').on('click', 'span', function () {
+      document.querySelectorAll(".filter-button-group span").forEach((i)=> i.classList.remove("active_tarh"));
+      $(this).addClass("active_tarh");
+      var filterValue = $(this).attr('data-filter');
+      $grid.isotope({ filter: filterValue });
+    });
+  </script>
+{% endblock %}

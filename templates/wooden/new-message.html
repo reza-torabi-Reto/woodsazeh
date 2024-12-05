@@ -1,0 +1,130 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% load base_tags %}
+
+{% block meta-tags %}
+    <title>{% title_site %}|ارتباط با ما</title>
+    <meta property="og:title" content="ارتباط با ما">
+    <meta property="og:url" content="https://www.woodsazeh.com/contact/">
+{% endblock %}
+
+{% block titlehdr %}|تماس با ما{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+        <h1 class="mb-3 cate_villa_shadow">تماس با ما</h1>
+        <ul class="d-flex justify-content-center">
+            <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a>
+            </li>
+        </ul>
+    </div>
+    </header>
+
+    <div class="container bg_contact">
+        <div class="row mt-2">
+            <div class="col-md-6 d-flex justify-content-center align-items-center  bg_left_contact">
+                <div class="left_contact">
+                    {% if messages %}
+                        <div class="alert alert-success text-right">
+                            {% for m in messages %}
+                                <li {% if message.tags %} class="{{ message.tags }}"{% endif %} style="font-size: 13px;" >{{ m }}</li>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row_form_contact">
+                            <label>نام</label>
+                            {{ form.title }}
+                            {% if form.title.errors %}
+                                {% for er in form.title.errors %}
+                                    <p class="w-100 text-right"
+                                       style="color: red; font-size: 14px; margin: 5px 5px 0;">{{ er }}</p>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        <div class="row_form_contact">
+                            <label>رایانامه</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                {% for er in form.email.errors %}
+                                    <p class="w-100 text-right"
+                                       style="color: red; font-size: 14px; margin: 5px 5px 0;">{{ er }}</p>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        <div class="row_form_contact">
+                            <label>شماره تماس</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                {% for er in form.phone.errors %}
+                                    <p class="w-100 text-right"
+                                       style="color: red; font-size: 14px; margin: 5px 5px 0;">{{ er }}</p>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        <div class="row_form_contact">
+                            <label>پیام شما</label>
+                            {{ form.body }}
+                            {% if form.body.errors %}
+                                {% for er in form.body.errors %}
+                                    <p class="w-100 text-right"
+                                       style="color: red; font-size: 14px; margin: 5px 5px 0;">{{ er }}</p>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        <div class="row_form_contact">
+                            <button>درج پیام</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-6 d-flex justify-content-center align-items-center bg_right_contact">
+                <div class="d-flex justify-content-center align-items-center flex-column right_contact">
+                    <div class="row_right_contact">
+                        <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
+                        <p>
+                            اشرفی اصفهانی خیابان ناطق نوری ساختمان شمیم طبقه دوم واحد ۱۰
+                        </p>
+                    </div>
+                    <div class="row_right_contact">
+                        <i class="fa fa-phone"></i>
+                        <p style="direction: ltr">
+                            +982146010326
+                        </p>
+                    </div>
+                    <div class="row_right_contact">
+                        <i class="fas fa-at"></i>
+                        <p>
+                            <address><a href="mailto:info@woodsazeh.com" class="a_address_contact">info@woodsazeh.com</a></address>
+                        </p>
+                    </div>
+                    <div class="row_right_contact">
+                        <a class="position-relative links_contact"  href="https://www.instagram.com/woodsazeh.official/"  data-toggle="tooltip" data-placement="top" title="اینستاگرام" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="position-relative links_contact" href="https://wa.me/c/989219113594" data-toggle="tooltip" data-placement="top" title="یوتیوب">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+
+                        <a class="position-relative links_contact" href="https://t.me/woodsazehofficial" data-toggle="tooltip" data-placement="top" title="یوتیوب">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+
+                        <a class="position-relative links_contact" href="https://www.youtube.com/channel/UCN5AWxl2AOwo1ybobOGIMsQ/featured" data-toggle="tooltip" data-placement="top" title="یوتیوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a class="position-relative links_contact" href="https://rubika.ir/Woodsazehofficial" data-toggle="tooltip" data-placement="top" title="روبیکا">
+                            <span class="icon_rubika" style="filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.8));"></span>
+                        </a>
+                        <a class="position-relative links_contact" href="https://www.aparat.com/WoodSazeh" target="_blank" data-toggle="tooltip" data-placement="top" title="آپارات">
+                            <span class="icon_aparat" style="filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.8));"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+

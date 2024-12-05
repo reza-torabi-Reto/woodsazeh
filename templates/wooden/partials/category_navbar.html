@@ -1,0 +1,42 @@
+<ul class="menu_right">
+    <li class="link_home_mobile"><a href="{% url 'wooden:home' %}" target="_blank">خانه</a></li>
+    <li><a href="#">ویلاهای چوبی</a>
+        <div class="sub_menu">
+            <ul>
+                {% for c in allCategory %}
+                {% if c.parentCategory == 0 %}
+                {% if c.typeCategory == 'v' %}
+                <li><a href="{% url 'wooden:villas' c.slug  %}" target="_blank">{{ c.title }}</a></li>
+                {% endif %}
+                {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </li>
+    <li><a href="#">محصولات چوبی</a>
+        <div class="sub_menu">
+            <ul>
+                {% for c in allCategory %}
+                {% if c.parentCategory == 0 %}
+                {% if c.typeCategory == 'p' %}
+                <li><a href="{% url 'wooden:products' c.slug %}" target="_blank">{{ c.title }}</a></li>
+                {% endif%}
+                {% endif%}
+                {% endfor %}
+            </ul>
+        </div>
+    </li>
+
+    {% for c in allCategory %}
+    {% if c.parentCategory == 1 %}
+    {% if c.typeCategory == 'v' %}
+    <li><a href="{% url 'wooden:villas' c.slug %}" target="_blank">{{ c.title }}</a></li>
+    {% endif %}
+    {% endif %}
+    {% endfor %}
+</ul>
+<ul class="menu_left">
+    <li><a href="{% url 'wooden:plans' %}" target="_blank">طرح‌ها</a></li>
+    <li><a href="{% url 'wooden:portfolios' %}" target="_blank">نمونه کارها</a></li>
+    <li><a href="{% url 'wooden:helps' %}" target="_blank">پرسش‌های متداول</a></li>
+</ul>

@@ -1,0 +1,34 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load base_tags %}
+
+{% block meta-tags %}
+    <title>{% title_site %}|{{help.title}}</title>
+    <meta property="og:title" content="{{help.title}}">
+    <meta name="description" property="og:description" content="{{help.body|striptags|truncatewords:70}}">
+    <meta property="og:url" content="https://www.woodsazeh.com/help/{{help.slug}}">
+{% endblock %}
+{% block titlehdr %}|{{help.title}}{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+      <h1 class="mb-3 cate_villa_shadow">{{ help.title }}</h1>
+      <ul class="d-flex justify-content-center">
+        <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a></li>
+          <li><i class="fas fa-circle mr-1 cate_villa_shadow"></i>
+              <a href="{% url 'wooden:helps' %}" class="position-relative cate_villa_shadow">پرسش های متداول</a>
+            </li>
+      </ul>
+    </div>
+  </header>
+  <div class="container cate_main">
+    <div class="row">
+      <div class="col-12">
+        <div class="text_main">
+          {{help.body|safe}}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block csscustom %}{% endblock %}
+{% block jscustom %}{% endblock %}

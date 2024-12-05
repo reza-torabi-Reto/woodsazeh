@@ -1,0 +1,68 @@
+{% extends 'wooden/single.html' %}
+{% load static %}
+{% load base_tags %}
+
+{% block meta-tags %}
+    <title>{% title_site %}|{{portfolio.title}}</title>
+    <meta name="keywords" content="{{ portfolio.keywords }}">
+    <meta property="og:title" content="{{portfolio.title}}">
+    <meta property="og:image" content="{{portfolio.thumbnail.url}}">
+    <meta property="og:image:alt" content="{{portfolio.title}}">
+    <meta property="og:url" content="https://www.woodsazeh.com/portfolios/{{portfolio.slug}}">
+    <meta name="twitter:card" value="summary">
+    <meta name="twitter:title" content="{{ portfolio.title }}">
+    <meta name="twitter:image" content="http://www.woodsazeh.com/{ portfolio.thumbnail.url }}">
+{% endblock %}
+
+{% block titlehdr %}|{{portfolio.title}}{% endblock %}
+
+{% block single-title %}{{ portfolio.title }} {% endblock %}
+
+{% block single-category %} 
+<a href="{% url 'wooden:portfolios' %}" class="position-relative cate_villa_shadow">نمونه کارها </a>
+{% endblock %}
+
+{% block single-info %}
+
+
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fas fa-map-marker-alt"></i>
+  <p class="text-center font-weight-bold">شهر</p>
+  <span class="font-weight-bold">{{ portfolio.city }}</span>
+</div>
+
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fa fa-home"></i>
+  <p class="text-center font-weight-bold">متراژ</p>
+  <span class="font-weight-bold">{{ portfolio.area }}</span>
+</div>
+
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fa fa-bed"></i>
+  <p class="text-center font-weight-bold">اتاق خواب</p>
+  <span class="font-weight-bold">{{ portfolio.bed }}</span>
+</div>
+
+<div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+  <i class="fa fa-bath"></i>
+  <p class="text-center font-weight-bold">سرویس بهداشتی</p>
+  <span class="font-weight-bold">{{ portfolio.service }}</span>
+</div>
+
+{% endblock %}
+
+{% block single-image %}
+{% for p in portfolio.portfolios.all %}
+<div class="carousel-item {% if forloop.first %} active{% endif %} ">
+  <img class="d-block mx-auto" src="{{ p.photo.url }}" alt="{{ portfolio.title }}">
+</div>
+{% endfor %}
+{% endblock %}
+
+{% block single-images%}
+{% for p in portfolio.portfolios.all %}
+<li data-target="#sliderhome" data-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %} active{% endif %}">
+  <img src="{{ p.photo.url }}">
+</li>
+{% endfor %}
+{% endblock %}

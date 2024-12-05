@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /media/
+Disallow: /account/
+Disallow: /extensions/s
+Disallow: /venv/
+
+Host: woodsazeh.com
+Sitemap: https://woodsazeh.com/sitemap.xml

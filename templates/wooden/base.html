@@ -1,0 +1,119 @@
+{% load static %}
+{% load base_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{% five_icon_site %}" type="image/gif" sizes="16x16">
+    {% block meta-tags %}{% endblock %}
+
+    <!-- CDN dtyle -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- custom style -->
+    <link rel="stylesheet" href="{% static 'wooden/style/stylemin.css' %}">
+    <link rel="stylesheet" href="{% static 'wooden/style/animate.css' %}">
+    <style type="text/css">
+        .hide_scroll {
+            overflow: hidden
+        }
+
+    </style>
+    {% block csscustom %}{% endblock %}
+</head>
+
+<body oncontextmenu="return true">
+<header class="d-flex justify-content-center align-items-center position-relative w-100 cate_villa">
+    <nav class="position-absolute nav_pages">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 wow fadeInUp">
+                    <div class="d-flex justify-content-between align-items-center mt-3 mb-3 box_nav_top">
+                        <strong class="nav_number">
+                            <a href="{% url 'wooden:contact' %}" class="btn_moshaver_small logo_desktop">
+                                <i class="fa fa-headphones-alt ml-2"></i>
+                                ارتباط با ما
+                            </a>
+                            <a href="{% url 'wooden:home' %}" class="text-center logo_hdr logo_mobile">
+                                <img src="{% logo_hdr_site %}" width="150px" alt="{% title_site %}">
+                            </a>
+                        </strong>
+                        <strong class="d-none d-sm-block pb-1 nav_email">info@woodsazeh.com</strong>
+                        <ul class="d-flex social_nav">
+                            <li><a href="https://www.instagram.com/woodsazeh.official/" data-toggle="tooltip"
+                                   data-placement="top" title="اینستاگرام" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a></li>
+                            <li class="ml-2"><a href="https://www.youtube.com/channel/UCN5AWxl2AOwo1ybobOGIMsQ/featured"
+                                                data-toggle="tooltip" data-placement="top" title="یوتیوب">
+                                <i class="fab fa-youtube"></i>
+                            </a></li>
+                            <li class="ml-2"><a href="https://rubika.ir/Woodsazehofficial" data-toggle="tooltip"
+                                                data-placement="top" title="روبیکا">
+                                <span class="icon_rubika"></span>
+                            </a></li>
+                            <li class=""><a href="https://www.aparat.com/WoodSazeh" target="_blank"
+                                            data-toggle="tooltip" data-placement="top" title="آپارات">
+                                <span class="icon_aparat"></span>
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="box_nav_bt wow fadeInUp">
+                        <button id="btn-menu" class="d-block d-md-none btn_menu"><i class="fa fa-bars"></i></button>
+                         <a href="{% url 'wooden:home' %}" class="text-center logo_hdr logo_desktop">
+                              <img src="{% logo_hdr_site %}" width="150px" alt="{% title_site %}">
+                        </a>
+                        <div class="w-100 d-flex justify-content-between box_menu">
+                            {% category_right %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% block main %}
+
+    {% endblock %}
+    <!-- فوتر -->
+    {% footer_tag %}
+    <!-- scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- custome js -->
+    <script src="{% static 'wooden/js/myjs.js' %}"></script>
+    <script src="{% static 'wooden/js/wow.min.js' %}"></script>
+    <script>
+        $(document).ready(function () {
+            $('body').bind('cut copy paste', function (e) {
+                e.preventDefault();
+            });
+
+            wow = new WOW(
+                {
+                    animateClass: 'animated',
+                    offset: 100,
+                    callback: function (box) {
+                        console.log("WOW: animating <" + box.tagName.toLowerCase() + ">")
+                    }
+                }
+            );
+            wow.init();
+        });
+    </script>
+    {% block jscustom %}{% endblock %}
+
+    {% block boxmodal %} {% endblock %}
+</body>
+
+</html>

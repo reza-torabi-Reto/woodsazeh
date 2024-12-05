@@ -1,0 +1,129 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load base_tags %}
+
+<!-- meta head -->
+{% block meta-tags %}
+    <title>{% title_site %}|جستجو</title>
+    <meta property="og:url" content="https://www.woodsazeh.com/search/">
+{% endblock %}
+<!-- end meta head -->
+
+{% block titlehdr %}|جستجو{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+        <h1 class="mb-3 cate_villa_shadow">جستجو</h1>
+        <ul class="d-flex justify-content-center">
+            <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a>
+            </li>
+        </ul>
+    </div>
+    </header>
+
+    <div class="container cate_main pt-5 tarh">
+        <div class="row">
+            <h2 class="w-100 text-right mt-2 mb-1 pr-2 font-weight-bold text-center" style="color: #03418c">دسته بندی
+                ها</h2>
+            <div class="col-12 px-4 text-right">
+                {% if cate %}
+                    <ul class="d-flex flex-column list_cate_sreach">
+                        {% for c in cate %}
+                            {% if c.typeCategory == 'v' %}
+                                <li class="d-flex align-items-center">
+                                    <i class="fa fa-circle" aria-hidden="true"></i>
+                                    <a href="{% url 'wooden:villas' c.slug %}" class="item_cate_search">{{ c.title }}(سازه
+                                        چوبی)</a></li>
+                            {% elif c.typeCategory == 'p' %}
+                                <li class="d-flex align-items-center">
+                                    <i class="fa fa-circle" aria-hidden="true"></i>
+                                    <a href="{% url 'wooden:products' c.slug %}" class="item_cate_search">
+                                        {{ c.title }}(محصول چوبی)</a></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <h2 class="w-100 mt-2 mb-1 p-5 font-weight-bold text-center" style="color: #570505">موردی در دسته
+                        بندی ها
+                        یافت نشد!</h2>
+                {% endif %}
+            </div>
+            <!--  -->
+            {% if villas %}
+                <h2 class="w-100 text-right mt-2 mb-1 pr-2 font-weight-bold text-center" style="color: #03418c">سازه های
+                    چوبی</h2>
+                {% for item in villas %}
+                    <div class="grid-item col-12 col-xl-3 col-lg-4 col-md-6 mb-4">
+                        <div class="item position-relative box_item wow flipInY">
+                            <div class="position-absolute bg"></div>
+                            <img class="img_item" src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                            <p class="position-absolute p_item">
+                                <span class="ml-2">کد ویلا:</span>
+                                <span class="font-weight-bold">{{ item.code }}</span>
+                            </p>
+                            <a class="position-absolute link_item" href="{% url 'wooden:singlevilla' item.slug %}">نمایش
+                                طرح‌ها</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <h2 class="w-100 mt-2 mb-1 p-5 font-weight-bold text-center" style="color: #570505">موردی در سازه های
+                    چوبی یافت
+                    نشد!</h2>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            {% if products %}
+                <h2 class="w-100 mt-2 mb-1 pr-2 font-weight-bold text-center" style="color: #03418c">محصولات چوبی</h2>
+                {% for item in products %}
+                    <div class="grid-item col-12 col-xl-3 col-lg-4 col-md-6 mb-4">
+                        <div class="item position-relative box_item wow flipInY">
+                            <div class="position-absolute bg"></div>
+                            <img class="img_item" src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                            <p class="position-absolute p_item">
+                                <span class="ml-2">کد محصول:</span>
+                                <span class="font-weight-bold">{{ item.code }}</span>
+                            </p>
+                            <a class="position-absolute link_item" href="{% url 'wooden:singleproduct' item.slug %}">نمایش
+                                طرح‌ها</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <h2 class="w-100 mt-2 mb-1 p-5 font-weight-bold text-center" style="color: #570505">موردی در محصولات
+                    چوبی یافت
+                    نشد!</h2>
+            {% endif %}
+        </div>
+        <div class="row">
+            {% if portfolios %}
+                <h2 class="w-100 mt-2 mb-1 pr-2 font-weight-bold text-center" style="color: #03418c">نمونه کارها</h2>
+                {% for item in portfolios %}
+                    <div class="grid-item col-12 col-xl-3 col-lg-4 col-md-6 mb-4">
+                        <div class="item position-relative box_item wow flipInY">
+                            <div class="position-absolute bg"></div>
+                            <img class="img_item" src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                            <p class="position-absolute p_item">
+                                <span class="ml-2">شهر:</span>
+                                <span class="font-weight-bold">{{ item.city }}</span>
+                            </p>
+                            <a class="position-absolute link_item" href="{% url 'wooden:portfolio' item.slug %}">نمایش
+                                طرح‌ها</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <h2 class="w-100 mt-2 mb-1 p-5 font-weight-bold text-center" style="color: #570505">موردی در نمونه کارها
+                    یافت
+                    نشد!</h2>
+            {% endif %}
+        </div>
+
+    </div>
+
+{% endblock %}
+
+
+{% block csscustom %}{% endblock %}
+{% block jscustom %}
+{% endblock %}

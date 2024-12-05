@@ -1,0 +1,63 @@
+{% load base_tags %}
+<footer class="text_shadow">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="d-flex justify-content-around align-items-start flex-column ftr_right wow fadeInUp">
+                    <ul class="w-100 d-flex align-items-start flex-column ftr_nav">
+                        <li><a href="{% url 'wooden:home' %}">برگه نخست</a></li>
+                        <li><a href="{% url 'wooden:contact' %}">تماس با ما</a></li>
+                        <li><a href="{% url 'wooden:helps' %}">پرسش های متداول</a></li>
+                        <li><a href="{% url 'wooden:portfolios' %}">نمونه کارها</a></li>
+                        <li><a href="{% url 'wooden:plans' %}">طرح‌ها</a></li>
+                    </ul>
+                    <div class="d-flex ftr_massanger">
+                        <a href="https://t.me/woodsazehofficial"
+                           class="d-flex justify-content-center align-items-center btn1"><i
+                                class="fab fa-telegram-plane"></i></a>
+                        <a href="https://wa.me/c/989219113594"
+                           class="d-flex justify-content-center align-items-center ml-1 btn2"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex justify-content-around align-items-center flex-column ftr_center wow fadeInUp">
+                    <img src="{{logo}}" alt="logo woodsazeh">
+                    <p class="text-center">
+                        {{about}}
+                    </p>
+                    <p class="text-center">آدرس شرکت: اشرفی اصفهانی خیابان ناطق نوری ساختمان شمیم طبقه دوم واحد ۱۰</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex align-items-end justify-content-around flex-column ftr_left wow fadeInUp">
+                    <form class="d-flex justify-content-between align-items-center mr-auto rounded"
+                          action="{% url 'wooden:search' %}"
+                          value="{{request.GET.q}}">
+                        <input type="text" class="border-0" value="{{request.GET.q}}" name="q" placeholder="جستجو...">
+                        <button class="border-0 mx-0 my-0 pt-1 pb-0 px-0"><i class="fa fa-search"></i></button>
+                    </form>
+                    <div class="d-flex align-items-end justify-content-between flex-column ftr_contact">
+                        <label class="ftr_phone dir_left">+982146010326</label>
+                        <label class="ftr_email">info@woodsazeh.com</label>
+                        <div class="ftr_socials">
+                            <a href="#" class="d-none">لینک مستقیم تلگرام</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <p class="text-center mt-4" style="font-size: 13px">
+                <p class="text-center mb-2" style="font-size: 12px">
+                    <i class="fa fa-copyright" aria-hidden="true"></i>
+                    هرگونه کپی برداری جزئی یا کلی از مطالب شرکت وودسازه بدون کسب مجوز مکتوب ممنوع است.
+                </p>
+                <p class="text-center" style="font-size: 12px">
+                    کلیه حقوق مادی و معنوی این سایت متعلق به شرکت ویلا گستران طبیعت محور ( وودسازه ) می باشد.
+                </p>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

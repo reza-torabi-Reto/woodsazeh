@@ -1,0 +1,33 @@
+{% extends 'wooden/list.html' %}
+{% load static %}
+
+
+{% block helps %}
+<div class="col-12">
+  <div class="d-flex justify-content-center flex-wrap cate_soals">
+{% for hlp in help %}
+    <a href="{% url 'wooden:help' hlp.slug %}" class="cate_link_soals">
+      <img src="{{ hlp.thumbnail.url }}" alt="{{ hlp.title }}">
+    </a>
+{% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block show-all %}
+<a href="{% url 'wooden:allvilla' cate.slug %}" class="show_all_plans">نمایش همه طرح ها</a>
+{% endblock %}
+
+{% block item_one %}
+<span class="ml-2">کد ویلا:</span>
+{{i.code}}
+{% endblock %}
+
+{% block item_two %}
+<span class="ml-2">متراژ:</span>
+{{i.area}}
+{% endblock %}
+
+{% block item_url %}
+{% url 'wooden:singlevilla' i.slug %}
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load base_tags  %}
+
+<!-- meta head -->
+{% block meta-tags %}
+    <title>{% title_site %}|{{ cate.title }}</title>
+    <meta name="keywords" content="{{ cate.keywords }}">
+    <meta property="og:title" content="{{ cate.title }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ cate.title }}">
+    {% if cate.description %}
+        <meta name="description" content="{{ cate.description }}">
+        <meta property="og:description" content="{{ cate.description }}">
+        <meta name="twitter:description" content="{{ cate.description }}">
+    {% else %}
+        <meta name="description" content="{{ cate.body|striptags|truncatewords:70 }}">
+        <meta property="og:description" content="{{cate.body|striptags|truncatewords:70}}">
+        <meta name="twitter:description" content="{{ cate.body|striptags|truncatewords:70 }}">
+    {% endif %}
+    {% if cate.typeCategory == 'v' %}
+        <meta property="og:url" content="https://www.woodsazeh.com/category/villa/{{ cate.slug }}">
+    {% else %}
+        <meta property="og:url" content="https://www.woodsazeh.com/category/product/{{ cate.slug }}">
+    {% endif %}
+{% endblock %}
+<!-- end meta head -->
+
+{% block titlehdr %}|{{cate.title}}{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+      <h1 class="mb-3 cate_villa_shadow">{{ cate.title }}</h1>
+      <ul class="d-flex justify-content-center">
+        <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a></li>
+      </ul>
+    </div>
+  </header>
+  <div class="container cate_main">
+    <div class="row">
+      {% block helps %}{% endblock %}
+      <div class="col-12">
+        <div class="text_main">
+          {{cate.body|safe}}
+        </div>
+      </div>
+      <div class="col-12">
+        <div id="slider_list" class="owl-carousel owl-theme box_slider_villa slider_category dir_left mb-2">
+          {% for i in list %}
+          <div class="item position-relative box_item wow flipInY">
+            <div class="position-absolute bg"></div>
+            <img class="img_item" src="{{ i.thumbnail.url }}" alt="{{ i.title }}">
+            <p class="position-absolute p_item">
+              {% block item_one %} {% endblock %}
+              <br>
+              {% block item_two %} {% endblock %}
+            </p>
+                <a class="position-absolute link_item" href="{% block item_url %}{% endblock %}">نمایش طرح‌ها</a>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+        <div class="col-12">
+            <div class="text-center mb-4">
+           {% block show-all %}{% endblock %}
+            </div>
+        </div>
+    </div>
+  </div>
+{% endblock %}
+{% block csscustom %}{% endblock %}
+{% block jscustom %}{% endblock %}

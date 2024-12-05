@@ -1,0 +1,38 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load base_tags %}
+<!-- meta head -->
+{% block meta-tags %}
+    <title>{% title_site %}|نمونه کارها</title>
+    <meta property="og:title" content="نمونه کارها">
+{% endblock %}
+<!-- end meta head -->
+
+{% block titlehdr %}|نمونه کارها{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+      <h1 class="mb-3 cate_villa_shadow">نمونه کارها</h1>
+      <ul class="d-flex justify-content-center">
+        <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a></li>
+      </ul>
+    </div>
+  </header>
+  <div class="container cate_main">
+    <div class="w-100 d-flex justify-content-around flex-wrap box_portfolio">
+      {% for i in list %} 
+        <div class="position-relative box_item box_portfolio wow flipInY">
+          <div class="position-absolute bg"></div>
+          <img class="img_item" src="{{ i.thumbnail.url }}" alt="{{ item.title }}">
+          <p class="position-absolute p_item">
+            <b>{{i.title}}</b>
+            <br>
+            شهر: <b>{{ i.city }}</b>
+          </p>
+          <a class="position-absolute link_item" href="{% url 'wooden:portfolio' i.slug  %}">نمایش طرح‌ها</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
+{% block csscustom %}{% endblock %}
+{% block jscustom %}{% endblock %}

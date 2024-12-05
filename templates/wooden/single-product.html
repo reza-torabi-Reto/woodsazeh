@@ -1,0 +1,121 @@
+{% extends 'wooden/single.html' %}
+{% load static %}
+{% load base_tags  %}
+
+
+{% block meta-tags %}
+    <title>{% title_site %}|{{product.title}}</title>
+    <meta name="keywords" content="{{ product.keywords }}">
+
+    <meta property="og:title" content="{{product.title}}">
+    <meta property="og:image" content="http://www.woodsazeh.com/{{ product.thumbnail.url }}">
+    <meta property="og:image:alt" content="{{product.title}}">
+    <meta property="og:url" content="https://www.woodsazeh.com/product/{{product.slug}}">
+    <!-- meta twitter -->
+    <meta name="twitter:card" value="summary">
+    <meta name="twitter:title" content="{{ product.title }}">
+    <meta name="twitter:image" content="http://www.woodsazeh.com/{{ product.thumbnail.url }}">
+    {% if product.description %}
+        <meta name="description" content="{{ product.description }}">
+        <meta property="og:description" content="{{ product.description }}">
+        <meta name="twitter:description" content="{{ product.description }}">
+    {% else %}
+        <meta name="description" content="{{ product.body|striptags|truncatewords:70 }}">
+        <meta property="og:description" content="{{product.body|striptags|truncatewords:70}}">
+        <meta name="twitter:description" content="{{ product.body|striptags|truncatewords:70 }}">
+    {% endif %}
+{% endblock %}
+
+{% block titlehdr %}|{{ product.title }}{% endblock %}
+
+{% block single-title %}{{ product.title }} {% endblock %}
+
+
+{% block desc %}
+    <div class="col-12">
+        <div class="box_description" style="background-color: transparent; border:none; text-align: center;padding: 0; margin-bottom: 50px;">
+            <a href="https://wa.me/message/YAPHKDBCCB4KN1" target="_blank">
+                <img style="max-width: 1000px!important; margin: auto!important;" src="{% static 'wooden/images/contact.jpg' %}" alt="">
+            </a>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block single-category %}
+    <a href="{% url 'wooden:products' product.category.slug %}" class="position-relative cate_villa_shadow">{{ product.category }} </a>
+{% endblock %}
+
+{% block single-info %}
+    {% if product.url_shop %}
+    <div class="w-100 mb-5">
+        <a href="{{ product.url_shop }}" class="btn_buy" target="_blank"><i class="fas fa-shopping-cart ml-1"></i>خرید محصول از فروشگاه</a>
+    </div>
+    {% endif %}
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fa fa-barcode"></i>
+        <p class="text-center font-weight-bold">کد کالا</p>
+        <span class="font-weight-bold">{{ product.code }}</span>
+    </div>
+
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fas fa-chevron-up"></i>
+        <p class="text-center font-weight-bold">نوع سقف</p>
+        <span class="font-weight-bold">{{ product.roof }}</span>
+    </div>
+
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fas fa-arrows-alt-v"></i>
+        <p class="text-center font-weight-bold">ارتفاع</p>
+        <span class="font-weight-bold">{{ product.height }}</span>
+    </div>
+
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fas fa-arrows-alt-h"></i>
+        <p class="text-center font-weight-bold">عرض</p>
+        <span class="font-weight-bold">{{ product.width }}</span>
+    </div>
+
+
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fas fa-arrows-alt-v"></i>
+        <p class="text-center font-weight-bold">طول</p>
+        <span class="font-weight-bold">{{ product.length }}</span>
+    </div>
+
+
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fas fa-dumbbell"></i>
+        <p class="text-center font-weight-bold">وزن</p>
+        <span class="font-weight-bold">{{ product.weight }}</span>
+    </div>
+
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fas fa-expand"></i>
+        <p class="text-center font-weight-bold">متراژ</p>
+        <span class="font-weight-bold">{{ product.wall }}</span>
+    </div>
+
+    <div class="d-flex flex-column justify-content-between align-items-center villa_info_item">
+        <i class="fas fa-hourglass-half"></i>
+        <p class="text-center font-weight-bold">مدت اجرای پروژه</p>
+        <span class="font-weight-bold">{{ product.duration }}</span>
+    </div>
+{% endblock %}
+
+{% block single-image %}
+    {% for p in product.products.all %}
+        <div class="carousel-item {% if forloop.first %} active{% endif %} ">
+            <img class="d-block mx-auto" src="{{ p.photo.url }}" alt="{{ product.title }}">
+        </div>
+    {% endfor %}
+{% endblock %}
+
+{% block single-images %}
+    {% for p in product.products.all %}
+        <li data-target="#sliderhome" data-slide-to="{{ forloop.counter0 }}"
+            class="{% if forloop.first %} active{% endif %}">
+            <img src="{{ p.photo.url }}">
+        </li>
+    {% endfor %}
+{% endblock %}

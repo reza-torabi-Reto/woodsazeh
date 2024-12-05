@@ -1,0 +1,57 @@
+{% extends 'wooden/base.html' %}
+{% load static %}
+{% load base_tags %}
+<!-- meta head -->
+{% block meta-tags %}
+    <title>{% title_site %}|طرح های {{ cate.title }}</title>
+    <meta name="keywords" content="{{ cate.keywords }}">
+    <meta property="og:title" content="نمونه کارها">
+{% endblock %}
+<!-- end meta head -->
+
+{% block titlehdr %}|فهرست محصولات{% endblock %}
+{% block main %}
+    <div class="ttl_cate_villa text-center">
+      <h1 class="mb-3 cate_villa_shadow">طرح های {{ cate.title }} </h1>
+      <ul class="d-flex justify-content-center">
+        <li><a href="{% url 'wooden:home' %}" class="position-relative"><i class="fa fa-home cate_villa_shadow"></i></a></li>
+      </ul>
+    </div>
+  </header>
+  <div class="container cate_main py-4">
+    <div class="w-100 d-flex justify-content-center flex-wrap box_portfolio">
+      {% for i in list %}
+        <div class="position-relative box_item box_portfolio wow flipInY" style="margin:5px!important;">
+          <div class="position-absolute bg"></div>
+          <img class="img_item" src="{{ i.thumbnail.url }}" alt="{{ i.title }}">
+          <p class="position-absolute p_item">
+            <span class="ml-2">کد محصول:</span>{{i.code}}
+          </p>
+          <a class="position-absolute link_item" href="{% url 'wooden:singleproduct' i.slug %}">نمایش طرح‌ها</a>
+        </div>
+      {% endfor %}
+    </div>
+    <!--  pagination  -->
+    <div class="pagination">
+      <span class="step-links">
+        {% if list.has_previous %}
+            <a href="?page=1"><i class="fas fa-angle-double-right"></i></a>
+            <a href="?page={{ list.previous_page_number }}"><i class="fas fa-angle-right"></i></a>
+        {% endif %}
+
+        <span class="current">
+              {{ list.paginator.num_pages }} / {{ list.number }}
+        </span>
+
+        {% if list.has_next %}
+            <a href="?page={{ list.next_page_number }}"><i class="fas fa-angle-left"></i></a>
+            <a href="?page={{ list.paginator.num_pages }}"><i class="fas fa-angle-double-left"></i></a>
+        {% endif %}
+    </span>
+    </div>
+<!--  end  -->
+
+  </div>
+{% endblock %}
+{% block csscustom %}{% endblock %}
+{% block jscustom %}{% endblock %}
